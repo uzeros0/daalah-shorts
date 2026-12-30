@@ -1,20 +1,29 @@
 """프레임에 자막을 얹고 음성·효과음·배경음악을 섞어 work/3d/out.mp4를 만든다."""
 import json,os,sys,subprocess,numpy as np,soundfile as sf
 from multiprocessing import Pool
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageChops,ImageDraw,ImageFont
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lines import CAP
 D=json.load(open('work/3d/timing.json'));T=D['T'];N=len(D['amp']);sr=44100
 F=lambda s:ImageFont.truetype('dl/fonts/bh.ttf',int(s))
+def outlined(im,items,r):
+    # 획이 겹친 글자는 글꼴 외곽선 기능(stroke_width)에서 테두리가 깨지므로, 글자 모양 자체를 둥글게 넓혀 테두리를 만든다
+    m=Image.new('L',im.size,0);md=ImageDraw.Draw(m)
+    for x,y,s,f,_ in items:md.text((x,y),s,font=f,fill=255,anchor='lm')
+    b=m.getbbox();b=(max(0,b[0]-r-2),max(0,b[1]-r-2),min(im.width,b[2]+r+2),min(im.height,b[3]+r+2));g=m.crop(b);o=g.copy()
+    for q in (r,r*.55):
+        for a in np.linspace(0,2*np.pi,32,endpoint=False):o=ImageChops.lighter(o,ImageChops.offset(g,round(q*np.cos(a)),round(q*np.sin(a))))
+    im.paste((16,20,34),b[:2],o);d=ImageDraw.Draw(im)
+    for x,y,s,f,c in items:d.text((x,y),s,font=f,fill=c,anchor='lm')
 def frame(n):
     t=n/30;k=max(i for i in range(9) if t>=T[i]);u=min(1,(t-T[k])/.14);s=.8+.2*(1-(1-u)**3)+.06*np.sin(np.pi*u)
-    im=Image.open(f'work/3d/frames/{n:05d}.jpg').convert('RGB');d=ImageDraw.Draw(im);w0=max(d.textlength(l.replace('*',''),font=F(118)) for l in CAP[k]);f=F(118*s*min(1,960/w0));y=270
+    im=Image.open(f'work/3d/frames/{n:05d}.jpg').convert('RGB');d=ImageDraw.Draw(im);w0=max(d.textlength(l.replace('*',''),font=F(118)) for l in CAP[k]);f=F(118*s*min(1,960/w0));y=270;items=[]
     for l in CAP[k]:
         q=l.split('*');x=540-sum(d.textlength(a,font=f) for a in q)/2
         for j,a in enumerate(q):
-            if a:d.text((x,y),a,font=f,fill=(255,221,51) if j%2 else 'white',stroke_width=13,stroke_fill=(16,20,34),anchor='lm');x+=d.textlength(a,font=f)
+            if a:items.append((x,y,a,f,(255,221,51) if j%2 else 'white'));x+=d.textlength(a,font=f)
         y+=146
-    d.text((40,1800),'AI 음성 사용',font=F(30),fill='white',stroke_width=4,stroke_fill=(16,20,34));return im.tobytes()
+    outlined(im,items,14);outlined(im,[(40,1815,'AI 음성 사용',F(30),'white')],5);return im.tobytes()
 def audio():
     v,_=sf.read('work/3d/voice.wav');L=len(v);m=np.zeros(L+sr*3);rng=np.random.default_rng(2)
     def add(t,x,g):i=int(t*sr);x=x[:len(m)-i];m[i:i+len(x)]+=x*g
