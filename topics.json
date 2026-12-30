@@ -1,3 +1,16 @@
 [
-  {"id": "001", "topic": "비행기 창문에 작은 구멍이 있는 이유", "status": "private", "video_id": "zpKM6FzmZjU"}
+  {
+    "id": "001",
+    "topic": "비행기 창문에 작은 구멍이 있는 이유",
+    "folder": "episodes/001-airplane-window-3d",
+    "video": "videos/001-airplane-window-3d.mp4",
+    "title": "비행기 창문에 구멍이 뚫려 있다?! #shorts",
+    "status": "ready",
+    "sources": [
+      "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes",
+      "https://blog.klm.com/there-is-a-hole-in-the-window/"
+    ],
+    "video_id": null,
+    "note": "예전 2D 시험본 zpKM6FzmZjU는 비공개로 두고 공개하지 않음"
+  }
 ]
