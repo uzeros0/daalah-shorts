@@ -4,10 +4,9 @@
 
 ```bash
 ./setup.sh
-python3 episodes/001-airplane-window/tts.py
-python3 episodes/001-airplane-window/video.py 5
+episodes/001-airplane-window-3d/build.sh
 ```
 
-결과는 `work/out.mp4`에 생깁니다. `videos/`에는 업로드할 영상, `topics.json`에는 다룬 주제가 있습니다.
+결과는 `work/3d/out.mp4`에 생깁니다. `videos/`에는 업로드할 영상, `topics.json`에는 다룬 주제가 있습니다.
 
 음성은 Supertonic 3(AI 음성), 글꼴은 Black Han Sans와 Noto Sans KR(OFL)입니다.

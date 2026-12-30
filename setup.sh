@@ -10,3 +10,5 @@ F=https://raw.githubusercontent.com/google/fonts/main/ofl
 [ -f dl/fonts/bh.ttf ] || curl -fsSL -o dl/fonts/bh.ttf $F/blackhansans/BlackHanSans-Regular.ttf
 [ -f dl/fonts/noto.ttf ] || curl -fsSL -o dl/fonts/noto.ttf "$F/notosanskr/NotoSansKR%5Bwght%5D.ttf"
 pip install -q sherpa-onnx==2.0.4 soundfile numpy pillow
+mkdir -p work/3d
+[ -d work/3d/node_modules/three ] || (cd work/3d && npm init -y >/dev/null && npm i --silent three esbuild)
