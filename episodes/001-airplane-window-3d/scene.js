@@ -1,4 +1,6 @@
 import {T,W,H,R,M,mesh,sph,cl,ez,mix,pop,mV,rr,gradTex,textSprite,WHITE,BLACK,SKIN,COAT,RED,MOUTH,PINK,TEAL,hero,cloud,lights,cam,RoundedBoxGeometry} from '../../lib/kit.js';
+import {opener,ending} from '../../lib/brand.js';
+const NOTE={no:1,lines:['비행기 창문의 구멍','고장? 땡!','압력 조절, 김 서림 방지'],doodle:g=>{g.translate(270,700);g.strokeStyle='#3b6fd1';g.lineWidth=14;g.beginPath();g.roundRect(-120,-165,240,330,110);g.stroke();g.lineWidth=7;g.beginPath();g.roundRect(-92,-137,184,274,86);g.stroke();g.fillStyle='#22304a';g.beginPath();g.arc(0,85,17,0,7);g.fill();g.strokeStyle='#e0202c';g.beginPath();g.arc(0,85,40,0,7);g.stroke()}};
 // ---- 장면 A: 객실
 const A=new T.Scene();lights(A,[2.5,5,6]);A.background=gradTex([[0,'#2f7fe0'],[1,'#bfe2ff']]);
 const redL=new T.PointLight(0xff2a1a,0,12);redL.position.set(0,3.4,2.5);A.add(redL);
@@ -45,7 +47,7 @@ const zz=[0,1,2].map(i=>{const z=textSprite('Z','#ffffff',.4);Bs.add(z);return z
 const hb=hero();Bs.add(hb);hb.scale.setScalar(.8);
 const look=(p,l,f=40)=>{cam.fov=f;cam.updateProjectionMatrix();cam.position.set(...p);cam.lookAt(...l)};
 function fogDraw(op,wipe){fg.clearRect(0,0,256,366);fg.fillStyle='rgba(255,255,255,.93)';fg.fillRect(0,0,256,366);fg.globalCompositeOperation='destination-out';if(wipe>0){fg.lineWidth=46;fg.lineCap='round';fg.strokeStyle='#000';fg.beginPath();const n=60*wipe;for(let i=0;i<=n;i++){const k=i/60;fg.lineTo(128+70*Math.sin(k*13),300-k*130)}fg.stroke()}fg.globalCompositeOperation='source-over';fogT.needsUpdate=true;fogM.opacity=op}
-window.frame=(t,Ts,amp)=>{let k=0;for(let i=0;i<9;i++)if(t>=Ts[i])k=i;const u=t-Ts[k],D=Ts[k+1]-Ts[k],p=u/D,talk=cl(amp),blink=(t%2.7)<.1?1:0;let S=A;
+window.frame=(t,Ts,amp)=>{let k=0;for(let i=0;i<Ts.length-1;i++)if(t>=Ts[i])k=i;const u=t-Ts[k],D=Ts[k+1]-Ts[k],p=u/D,talk=cl(amp),blink=(t%2.7)<.1?1:0;let S=A;const jpg=()=>R.domElement.toDataURL('image/jpeg',.93);if(k==0){opener(t,u,D,talk);return jpg()}if(k==Ts.length-2){ending(t,u,D,talk,NOTE);return jpg()}k--;
  [qm,ex,ring,hEyes].forEach(o=>o.visible=false);papers.concat(streak,spark).forEach(o=>o.visible=false);redL.intensity=0;ha.visible=true;fog.visible=false;ha.scale.setScalar(1);ha.rotation.set(0,0,0);
  cloudsA.forEach(([c,x],i)=>c.position.x=((x-t*.45+30)%9)-4.5);cloudsB.forEach(([c,x])=>c.position.x=x-t*.06);
  const sh=(a)=>[Math.sin(t*47)*a,Math.cos(t*39)*a,0];

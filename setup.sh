@@ -9,6 +9,7 @@ F=https://raw.githubusercontent.com/google/fonts/main/ofl
 [ -d dl/voice/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17 ] || curl -fsSL $R/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2 | tar xj -C dl/voice
 [ -f dl/fonts/bh.ttf ] || curl -fsSL -o dl/fonts/bh.ttf $F/blackhansans/BlackHanSans-Regular.ttf
 [ -f dl/fonts/noto.ttf ] || curl -fsSL -o dl/fonts/noto.ttf "$F/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+[ -f dl/fonts/jua.ttf ] || curl -fsSL -o dl/fonts/jua.ttf $F/jua/Jua-Regular.ttf
 pip install -q sherpa-onnx==2.0.4 soundfile numpy pillow
 mkdir -p work/3d
 [ -d work/3d/node_modules/three ] || (cd work/3d && npm init -y >/dev/null && npm i --silent three esbuild)

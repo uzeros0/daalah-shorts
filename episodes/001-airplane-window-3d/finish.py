@@ -4,6 +4,7 @@ from multiprocessing import Pool
 from PIL import Image,ImageChops,ImageDraw,ImageFont
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lines import CAP
+import brand
 D=json.load(open('work/3d/timing.json'));T=D['T'];N=len(D['amp']);sr=44100
 F=lambda s:ImageFont.truetype('dl/fonts/bh.ttf',int(s))
 def outlined(im,items,r):
@@ -16,7 +17,7 @@ def outlined(im,items,r):
     im.paste((16,20,34),b[:2],o);d=ImageDraw.Draw(im)
     for x,y,s,f,c in items:d.text((x,y),s,font=f,fill=c,anchor='lm')
 def frame(n):
-    t=n/30;k=max(i for i in range(9) if t>=T[i]);u=min(1,(t-T[k])/.14);s=.8+.2*(1-(1-u)**3)+.06*np.sin(np.pi*u)
+    t=n/30;k=max(i for i in range(len(CAP)) if t>=T[i]);u=min(1,(t-T[k])/.14);s=.8+.2*(1-(1-u)**3)+.06*np.sin(np.pi*u)
     im=Image.open(f'work/3d/frames/{n:05d}.jpg').convert('RGB');d=ImageDraw.Draw(im);w0=max(d.textlength(l.replace('*',''),font=F(118)) for l in CAP[k]);f=F(118*s*min(1,960/w0));y=270;items=[]
     for l in CAP[k]:
         q=l.split('*');x=540-sum(d.textlength(a,font=f) for a in q)/2
@@ -40,13 +41,14 @@ def audio():
         if b%2:[add(b*B,np.sin(2*np.pi*q*e)*np.exp(-e*22),.022) for q in c]
         if b%8 in(2,5,7):add(b*B,np.sin(2*np.pi*c[b%3]*2*e)*np.exp(-e*18),.03)
         if b%4==2:add(b*B,noise(.05,2500,9000),.05)
-    for i in range(4):add(.02+i*.3,np.sign(swp(880 if i%2 else 660,880 if i%2 else 660,.2)),.045)
-    add(T[1]+.45,noise(T[2]-T[1]-.4,250,1600),.22);p=T[2]+(T[3]-T[2])*.54;add(p,swp(300,900,.16),.16)
-    add(T[3]+.35,swp(300,1500,.8),.10);add(T[3]+(T[4]-T[3])*.6,noise(.8,500,4000),.2);add(T[4]+.5,swp(320,90,.22),.3)
-    add(T[5],noise(.35,300,2500),.15);q=T[6]+(T[7]-T[6])*.56;[add(q+i*.08,bell(f),.09) for i,f in enumerate((784,988,1175))]
-    add(T[7]+.2,noise(1.0,800,5000),.09)
-    for i in range(4):add(T[7]+(T[8]-T[7])*.58+i*.27,swp(900+200*(i%2),1400,.14),.05)
-    [add(T[8]+.3+i*.09,bell(f),.08) for i,f in enumerate((1047,1319,1568,2093))]
+    add(0,brand.siren(T[1]),.075);z=T[-2]+brand.STAMP;add(z,brand.stamp(),.5);add(z+.08,brand.tada(),.2)
+    S=T[1:]  # 아래 효과음은 고정 시작 다음 문장부터 센다
+    add(S[1]+.45,noise(S[2]-S[1]-.4,250,1600),.22);p=S[2]+(S[3]-S[2])*.54;add(p,swp(300,900,.16),.16)
+    add(S[3]+.35,swp(300,1500,.8),.10);add(S[3]+(S[4]-S[3])*.6,noise(.8,500,4000),.2);add(S[4]+.5,swp(320,90,.22),.3)
+    add(S[5],noise(.35,300,2500),.15);q=S[6]+(S[7]-S[6])*.56;[add(q+i*.08,bell(f),.09) for i,f in enumerate((784,988,1175))]
+    add(S[7]+.2,noise(1.0,800,5000),.09)
+    for i in range(4):add(S[7]+(S[8]-S[7])*.58+i*.27,swp(900+200*(i%2),1400,.14),.05)
+    [add(S[8]+.3+i*.09,bell(f),.08) for i,f in enumerate((1047,1319,1568,2093))]
     sf.write('work/3d/mix.wav',np.clip(v*.95+m[:L],-1,1),sr)
 if __name__=='__main__':
     audio();c=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i','work/3d/mix.wav','-af','loudnorm=I=-14:TP=-1.5','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-shortest','-movflags','+faststart','work/3d/out.mp4']
