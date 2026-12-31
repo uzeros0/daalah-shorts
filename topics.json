@@ -5,12 +5,12 @@
     "folder": "episodes/001-airplane-window-3d",
     "video": "videos/001-airplane-window-3d.mp4",
     "title": "비행기 창문에 구멍이 뚫려 있다?! #shorts",
-    "status": "ready",
+    "status": "scheduled",
     "sources": [
       "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes",
       "https://blog.klm.com/there-is-a-hole-in-the-window/"
     ],
-    "video_id": null,
+    "video_id": "WWJVz1T6eVE",
     "note": "예전 2D 시험본 zpKM6FzmZjU는 비공개로 두고 공개하지 않음. 고정 시작·마무리를 넣은 판을 만들어 예약해 달라고 채널 주인이 2026-12-31에 직접 요청함",
     "description": "비행기 창문에서 구멍을 발견한 꼬마 연구원! 몸을 줄여 창문 속으로 들어가 봤더니...\n\n출처\nhttps://www.afar.com/magazine/why-airplane-windows-have-tiny-holes\nhttps://blog.klm.com/there-is-a-hole-in-the-window/\n\n이 영상은 AI 음성을 사용했습니다.\n\n#비행기 #상식 #궁금증",
     "tags": [
@@ -19,6 +19,6 @@
       "궁금증",
       "다알아연구소"
     ],
-    "approved_publish_at": "2026-12-31T20:00:00+09:00"
+    "publish_at": "2026-12-31T20:00:00+09:00"
   }
 ]
