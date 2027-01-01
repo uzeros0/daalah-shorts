@@ -13,6 +13,7 @@ for sid in [5]:
   for i,l in enumerate(LINES):
     g=s.GenerationConfig(); g.sid=sid; g.speed=1.25; g.num_steps=10; g.extra={'lang':'ko'}
     o=t.generate(l,g); x=np.array(o.samples,dtype=np.float32)
+    if i in (0,len(LINES)-1):x,_=sf.read('lib/open.wav' if i==0 else 'lib/close.wav',dtype='float32')  # 고정 대사는 저장해 둔 음성을 쓴다
     sf.write(f'work/3d/v{sid}_{i}.wav',x,o.sample_rate); tot+=len(x)/o.sample_rate
     st=r.create_stream(); st.accept_waveform(o.sample_rate,x); r.decode_stream(st)
     print(sid,i,round(len(x)/o.sample_rate,2),st.result.text)

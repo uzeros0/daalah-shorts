@@ -5,7 +5,7 @@
     "folder": "episodes/001-airplane-window-3d",
     "video": "videos/001-airplane-window-3d.mp4",
     "title": "비행기 창문에 구멍이 뚫려 있다?! #shorts",
-    "status": "scheduled",
+    "status": "public",
     "sources": [
       "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes",
       "https://blog.klm.com/there-is-a-hole-in-the-window/"
@@ -20,5 +20,25 @@
       "다알아연구소"
     ],
     "publish_at": "2026-12-31T20:00:00+09:00"
+  },
+  {
+    "id": "002",
+    "topic": "녹음한 내 목소리가 이상하게 들리는 이유",
+    "folder": "episodes/002-recorded-voice-3d",
+    "video": "videos/002-recorded-voice-3d.mp4",
+    "title": "녹음한 내 목소리, 왜 이렇게 이상해?! #shorts",
+    "status": "ready",
+    "sources": [
+      "https://www.scientificamerican.com/article/why-does-my-voice-sound-different/",
+      "https://www.popsci.com/science/why-your-voice-sounds-weird-on-recordings/"
+    ],
+    "video_id": null,
+    "description": "녹음한 목소리를 듣고 충격받은 꼬마 연구원! 몸을 줄여 내 귓속으로 들어가 봤더니...\n\n출처\nhttps://www.scientificamerican.com/article/why-does-my-voice-sound-different/\nhttps://www.popsci.com/science/why-your-voice-sounds-weird-on-recordings/\n\n이 영상은 AI 음성을 사용했습니다.\n\n#목소리 #상식 #궁금증",
+    "tags": [
+      "목소리",
+      "상식",
+      "궁금증",
+      "다알아연구소"
+    ]
   }
 ]
