@@ -27,7 +27,7 @@
     "folder": "episodes/002-recorded-voice-3d",
     "video": "videos/002-recorded-voice-3d.mp4",
     "title": "녹음한 내 목소리, 왜 이렇게 이상해?! #shorts",
-    "status": "private",
+    "status": "scheduled",
     "sources": [
       "https://www.scientificamerican.com/article/why-does-my-voice-sound-different/",
       "https://www.popsci.com/science/why-your-voice-sounds-weird-on-recordings/"
@@ -39,6 +39,7 @@
       "상식",
       "궁금증",
       "다알아연구소"
-    ]
+    ],
+    "publish_at": "2027-01-01T20:00:00+09:00"
   }
 ]
