@@ -63,5 +63,25 @@
       "다알아연구소"
     ],
     "publish_at": "2027-01-02T20:00:00+09:00"
+  },
+  {
+    "id": "004",
+    "topic": "내가 나를 간지럽히면 안 간지러운 이유",
+    "folder": "episodes/004-tickle-3d",
+    "video": "videos/004-tickle-3d.mp4",
+    "title": "내가 간지럽히면 왜 안 간지러워?! #shorts",
+    "status": "ready",
+    "upload_date": "2027-01-03",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10943682/",
+      "https://www.scientificamerican.com/article/why-cant-a-person-tickle/"
+    ],
+    "description": "나를 간지럽혔는데 아무 느낌이 없다?! 꼬마 연구원이 뇌 속 예언가를 만나러 갔더니...\n\n너는 간지럼 잘 타? 댓글로 알려 줘!\n\n※ 뇌가 내 움직임을 미리 예측해 느낌을 줄인다는 것은 연구를 바탕으로 한 설명이며, 사람마다 느끼는 정도가 다를 수 있어요.\n\n출처\nhttps://pubmed.ncbi.nlm.nih.gov/10943682/\nhttps://www.scientificamerican.com/article/why-cant-a-person-tickle/\n\n이 영상은 AI 음성을 사용했습니다.\n\n#간지럼 #뇌과학 #궁금증",
+    "tags": [
+      "간지럼",
+      "뇌과학",
+      "궁금증",
+      "다알아연구소"
+    ]
   }
 ]

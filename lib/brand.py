@@ -2,7 +2,7 @@
 import numpy as np
 OPEN="아! 큰일 났다!"; CLOSE="오늘도, 다 알아냈다!"
 OPEN_CAP=["아!!","*큰일 났다!!*"]; CLOSE_CAP=["오늘도","*다 알아냈다!*"]
-STAMP=.62; HOLD=1.1
+STAMP=.38; HOLD=.25  # 마무리는 약 1.3초
 sr=44100
 def siren(d):
     e=np.arange(int(d*sr))/sr; f=780+230*np.sign(np.sin(2*np.pi*3.4*e)); p=2*np.pi*np.cumsum(f)/sr
