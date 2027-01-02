@@ -1,16 +1,5 @@
 [
   {
-    "date": "2027-01-02",
-    "topic": "전자레인지 문에 구멍이 있는데 전자파가 못 나오는 이유",
-    "hook": "전자레인지 문에 구멍이 수백 개나 뚫려 있어!",
-    "idea": "뚱뚱한 전자파가 작은 구멍에 끼어 못 나오고 날씬한 빛만 통과한다",
-    "must_say": "구멍은 약 1mm, 전자파 파장은 약 12cm. 완벽히 0이라고 말하지 않는다. 고장 난 문은 쓰지 말라고 한다",
-    "sources": [
-      "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
-      "https://www.mentalfloss.com/science/physics/mesh-grate-microwave-purpose"
-    ]
-  },
-  {
     "date": "2027-01-03",
     "topic": "내가 나를 간지럽히면 안 간지러운 이유",
     "hook": "나를 간지럽혔는데, 아무 느낌이 없어!",
