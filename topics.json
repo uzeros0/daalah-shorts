@@ -48,7 +48,7 @@
     "folder": "episodes/003-microwave-door-3d",
     "video": "videos/003-microwave-door-3d.mp4",
     "title": "전자레인지 문에 구멍이 수백 개?! 전자파는? #shorts",
-    "status": "private",
+    "status": "scheduled",
     "sources": [
       "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
       "https://www.mentalfloss.com/science/physics/mesh-grate-microwave-purpose",
@@ -61,6 +61,7 @@
       "상식",
       "궁금증",
       "다알아연구소"
-    ]
+    ],
+    "publish_at": "2027-01-02T20:00:00+09:00"
   }
 ]
